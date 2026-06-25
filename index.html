@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Farrel Bimasena | Portfolio</title>
+    <style>
+        :root {
+            --navy: #0a192f;
+            --light-navy: #112240;
+            --white: #e6f1ff;
+            --text-dim: #8892b0;
+            --accent: #64ffda;
+            --accent-glow: rgba(100, 255, 218, 0.25);
+            --max-width: 900px;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--navy);
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(255,255,255,0.02) 1px, transparent 0);
+            background-size: 32px 32px;
+            color: var(--white);
+            line-height: 1.6;
+            padding-top: 80px;
+            overflow-x: hidden;
+            font-size: 1.1rem; /* Increased base size */
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Typography */
+        h1 { 
+            font-size: clamp(2.5rem, 9vw, 3.5rem); 
+            font-weight: 800; 
+            margin-bottom: 1rem; 
+            line-height: 1.1;
+            background: linear-gradient(to bottom, #fff, #8892b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h2 { 
+            font-size: 2.8rem; 
+            margin-bottom: 2rem; 
+            color: var(--accent); 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+            padding-bottom: 12px;
+        }
+
+        h3 { font-size: 2.3rem; margin-bottom: 0.8rem; color: var(--white); }
+        p { margin-bottom: 1rem; color: var(--text-dim); font-size: 1.2rem; }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px 0;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            border: 1px solid var(--accent);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .hero-description {
+            max-width: 800px;
+            margin: 0 auto 3.5rem auto;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        .contact-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-bar a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .contact-bar a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 40px;
+            padding-left: 20px;
+            border-left: 3px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .exp-header {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .exp-sub {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        ul.bullet-points {
+            padding-left: 25px;
+        }
+
+        ul.bullet-points li {
+            margin-bottom: 10px;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-group {
+            background: rgba(255,255,255,0.03);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .skill-group h4 {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(100, 255, 218, 0.08);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        /* Projects */
+        .project-card {
+            background: var(--light-navy);
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(100, 255, 218, 0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .project-card h3 { margin-bottom: 12px; }
+        .project-card p { font-size: 1.1rem; margin-bottom: 0.8rem; }
+
+        .external-link {
+            text-decoration: none;
+            color: var(--accent);
+            font-size: 1rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .external-link:after { content: " →"; }
+
+        /* Interactive Certifications */
+        .cert-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            list-style: none;
+        }
+
+        .cert-card {
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cert-card:hover {
+            background: rgba(100, 255, 218, 0.08);
+            border-color: var(--accent);
+            transform: translateX(8px);
+            box-shadow: 0 6px 15px var(--accent-glow);
+        }
+
+        .cert-card span {
+            font-size: 1rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .cert-card:hover span {
+            color: var(--accent);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .nav-links { display: none; }
+            .hero { padding: 40px 0; }
+            .contact-bar { gap: 10px; }
+            .contact-bar a { padding: 8px 12px; font-size: 0.9rem; }
+        }
+
+        /* Print */
+        @media print {
+            nav { display: none; }
+            body { background: white; color: black; padding-top: 0; font-size: 12pt; }
+            .container { max-width: 100%; }
+            section { border-bottom: 1px solid #ccc; page-break-inside: avoid; }
+            .tag, .cert-card { border: 1px solid #000; background: #eee; color: black; }
+            h2 { color: black; border-bottom: 1px solid black; }
+            .project-card { border: 1px solid #ccc; background: white; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="nav-logo">MUHAMMAD FARREL BIMASENA</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero" id="about">
+            <p class="hero-subtitle">Electrical Engineering Graduate | Data Science & AI Enthusiast</p>
+            <h1>Muhammad Farrel Bimasena</h1>
+            <p class="hero-description">
+                I am an Electrical Engineering graduate from Brawijaya University with a strong foundation in data science and artificial intelligence. 
+                I have experience in full-stack dashboard development, IT asset management, and am proficient in Python, SQL, and Linux environments. 
+                I am highly motivated to tackle complex technical challenges and continuously evolve my skill set in the tech industry.
+            </p>
+            <div class="contact-bar">
+                <a href="mailto:farrelbimasena07@gmail.com">Email</a>
+                <a href="https://linkedin.com/in/m-farrel-bimasena" target="_blank">LinkedIn</a>
+                <a href="https://github.com/farrelbima" target="_blank">GitHub</a>
+                <span style="color: var(--text-dim); align-self: center; font-size: 1rem;">| Jakarta, Indonesia</span>
+            </div>
+        </header>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            
+            <div class="experience-item">
+                <span class="exp-header">PT BANK MEGA, TBK | System Engineer Intern</span>
+                <span class="exp-sub">Jakarta, Indonesia | October 2025 - April 2026</span>
+                <ul class="bullet-points">
+                    <li>Conducted systematic audits of IT inventory assets using the Asset Management Dashboard, cross-validating records against source data.</li>
+                    <li>Researched and evaluated virtualization platforms (ZStack, Awanio) to determine technical fitness for organizational deployment.</li>
+                    <li>Developed an Events Page using Flask to log ITAM activity records to a MySQL database, implementing role-based access control (RBAC) and session-based authentication.</li>
+                    <li>Migrated the ITAM Dashboard deployment pipeline from a manual Windows-to-Ubuntu transfer to a Git-based workflow, reducing deployment time and configuration drift.</li>
+                    <li>Authored comprehensive end-user and administrator documentation, including setup procedures, feature walkthroughs, and troubleshooting guides.</li>
+                    <li>Gained practical experience with Docker containerization and Kubernetes cluster architecture, focusing on pod lifecycles and service orchestration.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <span class="exp-header">BANGKIT | Machine Learning Cohort</span>
+                <span class="exp-sub">Jakarta, Indonesia | August 2023 - December 2023</span>
+                <ul class="bullet-points">
+                    <li>Completed the Machine Learning learning path with Distinction, ranking among the top-performing students in the cohort.</li>
+                    <li>Led a cross-functional team to design and deliver a final capstone project addressing a real-world technical problem.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <span class="exp-header">KENDALI 2023, ELECTRICAL ENGINEERING STUDENT ASSOCIATION</span>
+                <span class="exp-sub">Malang, Indonesia | May 2023</span>
+                <ul class="bullet-points">
+                    <li>Served as Graphic Designer, contributing to visual branding and creating documentation for major association events.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h4>Programming</h4>
+                    <div class="tag-container">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h4>Tools & Platforms</h4>
+                    <div class="tag-container">
+                        <span class="tag">Linux (CLI)</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">Git</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h4>Embedded & Hardware</h4>
+                    <div class="tag-container">
+                        <span class="tag">ESP32</span>
+                        <span class="tag">Arduino</span>
+                        <span class="tag">Sensors</span>
+                        <span class="tag">Data Acquisition</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h4>Office & Reporting</h4>
+                    <div class="tag-container">
+                        <span class="tag">MS Word</span>
+                        <span class="tag">MS Excel</span>
+                        <span class="tag">MS PowerPoint</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects & Publications</h2>
+            <div class="project-card">
+                <h3>Crystal Guava Fruit Quality Detection</h3>
+                <p>Trained a Convolutional Neural Network (CNN) for visual quality classification and successfully deployed the model to a resource-constrained microcontroller (ESP32-CAM) via Edge Impulse.</p>
+                <p><strong style="color: var(--white);">Tech Stack:</strong> CNN, ESP32-CAM, Edge Impulse, Python</p>
+                <a href="https://github.com/farrelbima/guava_crystal" target="_blank" class="external-link">Source Code</a>
+            </div>
+            <div class="project-card">
+                <h3>Rancang Bangun Alat Deteksi Kualitas Buah Berbasis Machine Learning</h3>
+                <p>Published academic research regarding a fruit quality detection device utilizing Machine Learning and ESP32-CAM hardware.</p>
+                <p><strong style="color: var(--white);">Publication:</strong> Jurnal Mahasiswa TEUB, Vol. 13 No. 3, 2025</p>
+                <a href="https://elektro.studentjournal.ub.ac.id/index.php/teub/article/view/2259" target="_blank" class="external-link">Journal Link</a>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education & Certifications</h2>
+            <div style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 4px;">Universitas Brawijaya</h3>
+                <p style="margin-bottom: 4px;">Electrical Engineering | August 2021 - July 2025</p>
+                <p style="color: var(--accent); margin-bottom: 8px;">GPA: 3.70/4.00</p>
+                <p style="font-size: 1.1rem;">Thesis: Design and Development of a Machine Learning-Based Fruit Quality Detection Device Using ESP32-CAM</p>
+            </div>
+
+            <h3 style="margin-bottom: 20px;">Certifications</h3>
+            <div class="cert-list">
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/LGEG2FNHQ9C5" target="_blank" class="cert-card">
+                    <span>Mathematics for Machine Learning & Data Science</span>
+                    <span>September 2023</span>
+                </a>
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/ZBE8ZD6PUR3Q" target="_blank" class="cert-card">
+                    <span>Machine Learning Specialization</span>
+                    <span>October 2023</span>
+                </a>
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/E5DVZ9JBAGKN" target="_blank" class="cert-card">
+                    <span>DeepLearning.AI TensorFlow Developer</span>
+                    <span>November 2023</span>
+                </a>
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/D2F9BDU2QTF3" target="_blank" class="cert-card">
+                    <span>TensorFlow: Data and Deployment</span>
+                    <span>November 2023</span>
+                </a>
+                <a href="https://www.credential.net/17eec5a7-b35b-443b-8d23-9bf9959c738c" target="_blank" class="cert-card">
+                    <span>TensorFlow Developer Certificate</span>
+                    <span>February 2024</span>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer style="text-align: center; padding: 50px 0; border-top: 1px solid rgba(255,255,255,0.03); color: var(--text-dim); font-size: 0.9rem;">
+        <p>&copy; 2026 Muhammad Farrel Bimasena</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
