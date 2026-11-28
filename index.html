@@ -111,7 +111,7 @@
         }
         
         h2 { 
-            font-size: 2.8rem; 
+            font-size: clamp(1.6rem, 5vw, 2.8rem);
             margin-bottom: 2rem; 
             color: var(--accent); 
             text-transform: uppercase; 
@@ -122,7 +122,7 @@
             padding-bottom: 12px;
         }
 
-        h3 { font-size: 2.3rem; margin-bottom: 0.8rem; color: var(--white); }
+        h3 { font-size: clamp(1.2rem, 4vw, 1.6rem); margin-bottom: 0.8rem; color: var(--white); }
         p { margin-bottom: 1rem; color: var(--text-dim); font-size: 1.2rem; }
 
         /* Sections */
@@ -320,7 +320,9 @@
         /* Mobile Responsive */
         @media (max-width: 768px) {
             h1 { font-size: 2.8rem; }
-            .nav-links { display: none; }
+            .nav-logo { display: none; }
+            .nav-links { gap: 14px; }
+            .nav-links a { font-size: 0.75rem; }
             .hero { padding: 40px 0; }
             .contact-bar { gap: 10px; }
             .contact-bar a { padding: 8px 12px; font-size: 0.9rem; }
@@ -355,23 +357,31 @@
 
     <div class="container">
         <header class="hero" id="about">
-            <p class="hero-subtitle">Electrical Engineering Graduate | Data Science & AI Enthusiast</p>
+            <p class="hero-subtitle">Electrical Engineering Graduate | Data, Systems & Operations</p>
             <h1>Muhammad Farrel Bimasena</h1>
             <p class="hero-description">
-                I am an Electrical Engineering graduate from Brawijaya University with a strong foundation in data science and artificial intelligence. 
-                I have experience in full-stack dashboard development, IT asset management, and am proficient in Python, SQL, and Linux environments. 
-                I am highly motivated to tackle complex technical challenges and continuously evolve my skill set in the tech industry.
+                I am an Electrical Engineering graduate from Brawijaya University with experience across oilfield operations, IT systems and asset management, 
+                and data-driven problem solving. Skilled in Python, SQL and Excel, with a strong focus on safety, documentation and working across teams 
+                Interested in roles where engineering, data and operations meet.
             </p>
             <div class="contact-bar">
-                <a href="mailto:farrelbimasena07@gmail.com">Email</a>
-                <a href="https://linkedin.com/in/m-farrel-bimasena" target="_blank">LinkedIn</a>
-                <a href="https://github.com/farrelbima" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/m-farrel-bimasena" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/farrelbima" target="_blank rel="noopener noreferrer"">GitHub</a>
                 <span style="color: var(--text-dim); align-self: center; font-size: 1rem;">| Jakarta, Indonesia</span>
             </div>
         </header>
 
         <section id="experience">
             <h2>Experience</h2>
+            
+            <div class="experience-item">
+                <span class="exp-header">BAKER HUGHES | Field Operator I, Pressure Pumping</span>
+                <span class="exp-sub">Jakarta, Indonesia | November 2026 - Present</span>
+                <ul class="bullet-points">
+                    <li>Completed operational and HSE training with full compliance with site safety protocols and hazard identification standards.</li>
+                    <li>Assist with daily equipment inspections and preventative maintenance on pressure pumping equipment.</li>
+                </ul>
+            </div>
             
             <div class="experience-item">
                 <span class="exp-header">PT BANK MEGA, TBK | System Engineer Intern</span>
@@ -449,13 +459,13 @@
                 <h3>Crystal Guava Fruit Quality Detection</h3>
                 <p>Trained a Convolutional Neural Network (CNN) for visual quality classification and successfully deployed the model to a resource-constrained microcontroller (ESP32-CAM) via Edge Impulse.</p>
                 <p><strong style="color: var(--white);">Tech Stack:</strong> CNN, ESP32-CAM, Edge Impulse, Python</p>
-                <a href="https://github.com/farrelbima/guava_crystal" target="_blank" class="external-link">Source Code</a>
+                <a href="https://github.com/farrelbima/guava_crystal" target="_blank rel="noopener noreferrer"" class="external-link">Source Code</a>
             </div>
             <div class="project-card">
                 <h3>Rancang Bangun Alat Deteksi Kualitas Buah Berbasis Machine Learning</h3>
                 <p>Published academic research regarding a fruit quality detection device utilizing Machine Learning and ESP32-CAM hardware.</p>
                 <p><strong style="color: var(--white);">Publication:</strong> Jurnal Mahasiswa TEUB, Vol. 13 No. 3, 2025</p>
-                <a href="https://elektro.studentjournal.ub.ac.id/index.php/teub/article/view/2259" target="_blank" class="external-link">Journal Link</a>
+                <a href="https://elektro.studentjournal.ub.ac.id/index.php/teub/article/view/2259" target="_blank rel="noopener noreferrer"" class="external-link">Journal Link</a>
             </div>
         </section>
 
@@ -470,23 +480,23 @@
 
             <h3 style="margin-bottom: 20px;">Certifications</h3>
             <div class="cert-list">
-                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/LGEG2FNHQ9C5" target="_blank" class="cert-card">
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/LGEG2FNHQ9C5" target="_blank rel="noopener noreferrer"" class="cert-card">
                     <span>Mathematics for Machine Learning & Data Science</span>
                     <span>September 2023</span>
                 </a>
-                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/ZBE8ZD6PUR3Q" target="_blank" class="cert-card">
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/ZBE8ZD6PUR3Q" target="_blank rel="noopener noreferrer"" class="cert-card">
                     <span>Machine Learning Specialization</span>
                     <span>October 2023</span>
                 </a>
-                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/E5DVZ9JBAGKN" target="_blank" class="cert-card">
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/E5DVZ9JBAGKN" target="_blank rel="noopener noreferrer"" class="cert-card">
                     <span>DeepLearning.AI TensorFlow Developer</span>
                     <span>November 2023</span>
                 </a>
-                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/D2F9BDU2QTF3" target="_blank" class="cert-card">
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/D2F9BDU2QTF3" target="_blank rel="noopener noreferrer"" class="cert-card">
                     <span>TensorFlow: Data and Deployment</span>
                     <span>November 2023</span>
                 </a>
-                <a href="https://www.credential.net/17eec5a7-b35b-443b-8d23-9bf9959c738c" target="_blank" class="cert-card">
+                <a href="https://www.credential.net/17eec5a7-b35b-443b-8d23-9bf9959c738c" target="_blank rel="noopener noreferrer"" class="cert-card">
                     <span>TensorFlow Developer Certificate</span>
                     <span>February 2024</span>
                 </a>
@@ -497,18 +507,6 @@
     <footer style="text-align: center; padding: 50px 0; border-top: 1px solid rgba(255,255,255,0.03); color: var(--text-dim); font-size: 0.9rem;">
         <p>&copy; 2026 Muhammad Farrel Bimasena</p>
     </footer>
-
-    <script>
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                document.querySelector(targetId).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
 </body>
 </html>
 
